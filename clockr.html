@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🌍World Clocks</title>
+  <style>
+    body {
+      font-family: Arial;
+    }
+    .clock {
+      margin: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+<h2>🌍World Clocks</h2>
+<div id="clocks"></div>
+<script>
+  const clocks = [
+    { name: "IST (India)", zone: "Asia/Kolkata" },
+    { name: "EST (New York)", zone: "America/New_York" },
+    { name: "CST (Chicago)", zone: "America/Chicago" },
+    { name: "PST (Los Angeles)", zone: "America/Los_Angeles" },
+    { name: "MST (Denver)", zone: "America/Denver" },
+    { name: "UTC", zone: "UTC" },
+    { name: "GMT (London)", zone: "Europe/London" },
+    { name: "JST (Japan)", zone: "Asia/Tokyo" },
+    { name: "AEST (Australia)", zone: "Australia/Sydney" },
+    { name: "CET (Europe)", zone: "Europe/Paris" }
+  ];
+  const div = document.getElementById("clocks");
+  function updateClocks() {
+    div.innerHTML = "";
+    clocks.forEach(clock => {
+      const time = new Date().toLocaleTimeString("en-US", {
+        timeZone: clock.zone
+      });
+      const p = document.createElement("p");
+      p.className = "clock";
+      p.innerText = clock.name + " : " + time;
+      div.appendChild(p);
+    });
+  }
+  setInterval(updateClocks, 1000);
+  updateClocks();
+</script>
+</body>
+</html>
